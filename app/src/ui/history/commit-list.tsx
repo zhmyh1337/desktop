@@ -54,6 +54,9 @@ interface ICommitListProps {
   /** Whether or the user can reset to commits in this list. */
   readonly canResetToCommits?: boolean
 
+  /** The SHA currently checked out when the repository has a detached HEAD. */
+  readonly detachedHeadSha?: string
+
   /** The emoji lookup to render images inline */
   readonly emoji: Map<string, Emoji>
 
@@ -737,7 +740,8 @@ export class CommitList extends React.Component<
       row > 0 && row <= this.props.localCommitSHAs.length
     const canBeResetTo =
       this.props.canResetToCommits === true && isResettableCommit
-    const canBeCheckedOut = row > 0 //Cannot checkout the current commit
+    // Checking out the tip of an attached branch is meaningful: it detaches HEAD.
+    const canBeCheckedOut = commit.sha !== this.props.detachedHeadSha
 
     let viewOnGitHubLabel = 'View on GitHub'
     const gitHubRepository = this.props.gitHubRepository

@@ -344,6 +344,8 @@ export class RepositoryView extends React.Component<
     } = state
     const { tip } = branchesState
     const currentBranch = tip.kind === TipState.Valid ? tip.branch : null
+    const detachedHeadSha =
+      tip.kind === TipState.Detached ? tip.currentSha : undefined
     const scrollTop =
       this.forceCompareListScrollTop ||
       this.previousSection === RepositorySectionTab.Changes
@@ -361,6 +363,7 @@ export class RepositoryView extends React.Component<
         selectedCommitShas={shas}
         shasToHighlight={compareState.shasToHighlight}
         currentBranch={currentBranch}
+        detachedHeadSha={detachedHeadSha}
         emoji={emoji}
         commitLookup={commitLookup}
         localCommitSHAs={localCommitSHAs}
